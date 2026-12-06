@@ -72,10 +72,65 @@
 <!-- 基礎・実装・発展1・発展2の順に進め、できたところまで書いて提出します。 -->
 
 - どこまで進んだか：基礎
-- やったこと：
+- やったこと：質問して、ログを記録した
 - 基礎の記録（動作・公開範囲・構成・月額試算。実装・発展1・発展2 は下の欄に書きます）：
-- AI ツールを使った箇所と、自分で確かめた範囲：
-- 気づき・疑問：
+動作:時刻2026/12/06, 
+使ったモデル: us.amazon.nova-lite-v1:0
+トークン数:"inputTokens": 6, "outputTokens": 317, "totalTokens": 323
+実行時間:6645.95 ms
+公開範囲:使えるのは自分のメールアカウントだけ,ログインしないと401を返す
+構成:
+data.archive_file.chat_lambda
+data.aws_caller_identity.current
+data.aws_cloudfront_cache_policy.caching_optimized
+data.aws_cloudfront_response_headers_policy.security_headers
+data.aws_iam_policy_document.chat_lambda_bedrock
+data.aws_iam_policy_document.lambda_assume_role
+data.aws_iam_policy_document.website_bucket
+data.aws_region.current
+aws_api_gateway_authorizer.cognito
+aws_api_gateway_deployment.chatbot
+aws_api_gateway_gateway_response.cors["DEFAULT_4XX"]
+aws_api_gateway_gateway_response.cors["DEFAULT_5XX"]
+aws_api_gateway_integration.chat_post
+aws_api_gateway_integration.options["chat"]
+aws_api_gateway_integration.options["root"]
+aws_api_gateway_integration_response.options["chat"]
+aws_api_gateway_integration_response.options["root"]
+aws_api_gateway_method.chat_post
+aws_api_gateway_method.options["chat"]
+aws_api_gateway_method.options["root"]
+aws_api_gateway_method_response.options["chat"]
+aws_api_gateway_method_response.options["root"]
+aws_api_gateway_resource.chat
+aws_api_gateway_rest_api.chatbot
+aws_api_gateway_stage.prod
+aws_cloudfront_distribution.website
+aws_cloudfront_origin_access_control.website
+aws_cloudwatch_log_group.chat_lambda
+aws_cognito_user.allowed[0]
+aws_cognito_user_pool.chatbot
+aws_cognito_user_pool_client.chatbot
+aws_iam_role.chat_lambda
+aws_iam_role_policy.chat_lambda_bedrock
+aws_iam_role_policy_attachment.chat_lambda_basic
+aws_lambda_function.chat
+aws_lambda_permission.api_gateway
+aws_s3_bucket.website
+aws_s3_bucket_cors_configuration.website
+aws_s3_bucket_policy.website
+aws_s3_bucket_public_access_block.website
+aws_s3_object.config_js
+aws_s3_object.frontend["assets/index-CcxwEGk7.css"]
+aws_s3_object.frontend["assets/index-Y9S7VBKr.js"]
+aws_s3_object.index_html
+月額試算:
+1か月質問数:利用者1人×1日10回×20日=200
+トークン数:"inputTokens": 6, "outputTokens": 317
+input USD 0.198 output USD 1.6555
+(6*0.198 + 317 * 1.6555) * 200 =  $105196.3
+- AI ツールを使った箇所と、自分で確かめた範囲：自分で全部入力して確かめた
+- 気づき・疑問：ブラウザで作れるとチャットがとてもやりやすい
 
 ### 実装 の記録
 
